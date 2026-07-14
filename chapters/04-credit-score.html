@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>04 · Your Credit Score — Decode Your Card</title>
+<meta name="description" content="Five weighted factors, one number. Move the controls and watch your CIBIL score react instantly." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%237c5cff%22/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/tokens.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="topnav">
+  <a href="../index.html" class="brand"><span class="dot"></span>Decode Your Card</a>
+  <nav class="nav-links"><a href="../index.html#chapters">All Chapters</a></nav>
+</header>
+<div class="progress-rail"><div class="progress-rail__fill"></div></div>
+
+<main id="main">
+  <div class="container">
+    <header class="chapter-header reveal is-visible">
+      <div class="chapter-eyebrow">
+        <span class="chip chip--violet">Chapter 04</span>
+        <span>4 of 8 · ~7 min</span>
+      </div>
+      <h1>Your Credit <em>Score</em></h1>
+      <p class="dek">A three-digit number that decides whether you can buy a house, rent an apartment, or get a loan. It's built from five inputs, weighted differently — and you control most of them.</p>
+    </header>
+  </div>
+
+  <div class="container">
+    <section class="scene reveal">
+      <span class="scene-label">The interactive lab</span>
+      <h2>Build your credit profile.</h2>
+      <p class="scene-intro">Adjust each factor. Your CIBIL score updates live. The biggest lever is always payment history — move it first.</p>
+
+      <div class="module">
+        <div style="text-align:center; margin-bottom:var(--space-4);">
+          <div class="stat-label">Your CIBIL score</div>
+          <div style="font-family:var(--font-display); font-size:var(--step-5); color:var(--violet); line-height:1;" id="scoreOut" data-widget="counter">750</div>
+          <div class="chip" id="scoreBand" style="margin-top:0.6em;">Good</div>
+        </div>
+
+        <div class="control">
+          <div class="control-head"><span class="control-label">Payment history <span style="color:var(--text-muted);">(35% weight)</span></span></div>
+          <input type="range" id="fPayment" min="0" max="2" step="1" value="2" aria-label="Payment history" />
+          <div class="control-range-labels"><span>Often late</span><span>Always on time</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <span class="control-label">Credit utilization <span style="color:var(--text-muted);">(30% weight)</span></span>
+            <span class="control-value" id="utilOut">15%</span>
+          </div>
+          <input type="range" id="fUtil" min="0" max="100" step="5" value="15" aria-label="Credit utilization" />
+          <div class="control-range-labels"><span>0%</span><span>100%</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head"><span class="control-label">Length of credit history <span style="color:var(--text-muted);">(15% weight)</span></span></div>
+          <input type="range" id="fHistory" min="0" max="3" step="1" value="2" aria-label="Length of credit history" />
+          <div class="control-range-labels"><span>&lt; 1 yr</span><span>7+ yrs</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head"><span class="control-label">Credit mix <span style="color:var(--text-muted);">(10% weight)</span></span></div>
+          <input type="range" id="fMix" min="0" max="2" step="1" value="1" aria-label="Credit mix" />
+          <div class="control-range-labels"><span>Cards only</span><span>Multiple types</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head"><span class="control-label">Recent applications <span style="color:var(--text-muted);">(10% weight)</span></span></div>
+          <input type="range" id="fInquiries" min="0" max="2" step="1" value="0" aria-label="Recent applications" />
+          <div class="control-range-labels"><span>0 in 6 months</span><span>5+ inquiries</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene reveal">
+      <span class="scene-label">Try these scenarios</span>
+      <h2>Three real people.</h2>
+      <p class="scene-intro">Click a persona to load their profile into the lab above.</p>
+      <div class="tap-grid" style="grid-template-columns: repeat(3,1fr);">
+        <button class="tap-card" id="personaRohan"><div class="icon">🎓</div><div class="label">Rohan, 22</div><div class="sub">Sometimes late, maxes out his limit</div></button>
+        <button class="tap-card" id="personaPriya"><div class="icon">💼</div><div class="label">Priya, 28</div><div class="sub">On time, ~25% utilization</div></button>
+        <button class="tap-card" id="personaArjun"><div class="icon">👑</div><div class="label">Arjun, 35</div><div class="sub">10-yr history, ~10% utilization</div></button>
+      </div>
+    </section>
+
+    <div class="chapter-close reveal">
+      <span class="mark">📊</span>
+      <h3>You now know what actually moves the number.</h3>
+      <p>Pay on time. Keep utilization low. Don't apply for cards you don't need. Everything else takes care of itself.</p>
+      <p style="margin-top:0.8em;">Up next: eight fees, and exactly when each one hits you.</p>
+    </div>
+  </div>
+
+  <div class="container chapter-footer-nav">
+    <a class="footer-nav-link" href="03-minimum-payment-trap.html"><span class="dir">← Previous</span><span class="title">The Minimum Payment Trap</span></a>
+    <a class="footer-nav-link next" href="05-fees.html"><span class="dir">Next chapter →</span><span class="title">Every Fee, Explained</span></a>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container">Built for the curious. No tracking, no ads, no card recommendations.</div></footer>
+
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/chapter-04.js"></script>
+</body>
+</html>

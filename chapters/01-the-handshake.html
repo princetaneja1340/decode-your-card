@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>01 · The Handshake — Decode Your Card</title>
+<meta name="description" content="Tap a card, watch a transaction unfold, meet the five players who get paid every time." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%237c5cff%22/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/tokens.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="topnav">
+  <a href="../index.html" class="brand"><span class="dot"></span>Decode Your Card</a>
+  <nav class="nav-links"><a href="../index.html#chapters">All Chapters</a></nav>
+</header>
+<div class="progress-rail"><div class="progress-rail__fill"></div></div>
+
+<main id="main">
+  <div class="container">
+    <header class="chapter-header reveal is-visible">
+      <div class="chapter-eyebrow">
+        <span class="chip chip--violet">Chapter 01</span>
+        <span>1 of 8 · ~6 min</span>
+      </div>
+      <h1>The <em>Handshake</em></h1>
+      <p class="dek">Every credit card transaction is a five-way handshake that happens in under two seconds. Tap each player below. Meet everyone in the room — and see who actually gets paid.</p>
+    </header>
+  </div>
+
+  <div class="container">
+    <section class="scene reveal">
+      <span class="scene-label">Scene 1 · The cast</span>
+      <h2>Click each player to learn who they are.</h2>
+      <p class="scene-intro">All five of these were involved the last time you tapped your card at a coffee shop. Each has a job. Each gets paid — before the merchant sees a rupee.</p>
+
+      <div class="module">
+        <div class="tap-grid" id="playerGrid">
+          <button class="tap-card" data-key="you"><div class="icon">💳</div><div class="label">You</div><div class="sub">Cardholder</div></button>
+          <button class="tap-card" data-key="merchant"><div class="icon">🏪</div><div class="label">Merchant</div><div class="sub">The seller</div></button>
+          <button class="tap-card" data-key="acquirer"><div class="icon">⚙️</div><div class="label">Acquirer</div><div class="sub">Gateway & bank</div></button>
+          <button class="tap-card" data-key="network"><div class="icon">🌐</div><div class="label">Network</div><div class="sub">The rails</div></button>
+          <button class="tap-card" data-key="issuer"><div class="icon">🏛️</div><div class="label">Issuer</div><div class="sub">Your bank</div></button>
+        </div>
+        <div class="detail-panel" id="playerPanel">
+          <h4>Tap a player above ↑</h4>
+          <p>Each one plays a distinct role in the ~1.4 seconds it takes to approve your tap.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene reveal">
+      <span class="scene-label">The MDR · Merchant Discount Rate</span>
+      <h2>Every transaction is a four-way split.</h2>
+      <p class="scene-intro">When you pay ₹4,200 at Swiggy, Swiggy doesn't receive ₹4,200. The MDR — roughly 1.5–2% — gets sliced off before the merchant sees a rupee. Move the slider to see the split at different amounts.</p>
+
+      <div class="module">
+        <div class="control">
+          <div class="control-head">
+            <span class="control-label">Transaction amount</span>
+            <span class="control-value" id="txnOut">₹4,200</span>
+          </div>
+          <input type="range" id="txnAmount" min="500" max="100000" step="100" value="4200" aria-label="Transaction amount" />
+          <div class="control-range-labels"><span>₹500</span><span>₹1,00,000</span></div>
+        </div>
+
+        <div class="stat-row" style="grid-template-columns: repeat(4,1fr);">
+          <div class="stat">
+            <div class="stat-label">🏛️ HDFC (issuer)</div>
+            <div class="stat-value" id="cutIssuer">₹46</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">🌐 Visa (network)</div>
+            <div class="stat-value" id="cutNetwork">₹4</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">⚙️ Razorpay (gateway)</div>
+            <div class="stat-value" id="cutGateway">₹13</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">🏪 Swiggy (merchant)</div>
+            <div class="stat-value good" id="cutMerchant">₹4,137</div>
+          </div>
+        </div>
+        <p style="margin-top:var(--space-3); font-size:var(--step--1); color:var(--text-muted);">Note: UPI transactions carry 0% MDR — which is why some shops accept UPI without hesitation but grumble about cards.</p>
+      </div>
+    </section>
+
+    <section class="scene reveal">
+      <span class="scene-label">The real world</span>
+      <h2>The "3% credit card charge" explained.</h2>
+      <p class="scene-intro">You're at an electronics showroom. ₹80,000 TV. The salesperson says: <em>"Sir, credit card pe 3% extra lagega."</em> Here's what's actually happening.</p>
+
+      <div class="module">
+        <div class="stat-row">
+          <div class="stat"><div class="stat-label">TV price</div><div class="stat-value">₹80,000</div></div>
+          <div class="stat"><div class="stat-label">Their actual MDR cost</div><div class="stat-value">~₹1,200–1,600</div></div>
+          <div class="stat"><div class="stat-label">What they charge you (3%)</div><div class="stat-value warn">₹2,400</div></div>
+          <div class="stat"><div class="stat-label">Their markup on you</div><div class="stat-value danger">₹800–1,200</div></div>
+        </div>
+        <p style="margin-top:var(--space-3);">The MDR is a contract between the merchant and their bank — you're not party to it. RBI guidelines discourage surcharging, but enforcement is weak. Your three moves:</p>
+        <div class="chapter-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-2); margin-top:var(--space-2);">
+          <div class="card"><strong>💳 Pay UPI</strong><p style="margin-top:0.5em;">0% MDR, zero surcharge, and the merchant prefers it — no fee, no 3-day wait.</p></div>
+          <div class="card"><strong>🤝 Negotiate</strong><p style="margin-top:0.5em;">"Aap 1.5% lo, main 1.5% deta hoon" is a reasonable ask on a big-ticket purchase.</p></div>
+          <div class="card"><strong>📊 Do the math</strong><p style="margin-top:0.5em;">5% cashback beats a 3% surcharge — run the numbers before deciding either way.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-close reveal">
+      <span class="mark">⚡</span>
+      <h3>You now see the full picture behind every tap.</h3>
+      <p>Next: the calendar interaction that explains statement dates, due dates, and up to 52 days of interest-free credit.</p>
+    </div>
+  </div>
+
+  <div class="container chapter-footer-nav">
+    <a class="footer-nav-link" href="../index.html"><span class="dir">← Back</span><span class="title">Home</span></a>
+    <a class="footer-nav-link next" href="02-billing-cycle.html"><span class="dir">Next chapter →</span><span class="title">The Billing Cycle</span></a>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container">Built for the curious. No tracking, no ads, no card recommendations.</div></footer>
+
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/chapter-01.js"></script>
+</body>
+</html>

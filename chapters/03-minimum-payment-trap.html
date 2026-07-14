@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>03 · The Minimum Payment Trap — Decode Your Card</title>
+<meta name="description" content="A live compounding-interest calculator. Drag the sliders and watch credit card debt grow in real time." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%237c5cff%22/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/tokens.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="topnav">
+  <a href="../index.html" class="brand"><span class="dot"></span>Decode Your Card</a>
+  <nav class="nav-links">
+    <a href="../index.html#chapters">All Chapters</a>
+  </nav>
+</header>
+<div class="progress-rail"><div class="progress-rail__fill"></div></div>
+
+<main id="main">
+  <div class="container">
+    <header class="chapter-header reveal is-visible">
+      <div class="chapter-eyebrow">
+        <span class="chip chip--amber">Chapter 03</span>
+        <span>3 of 8 · ~7 min</span>
+      </div>
+      <h1>The Minimum Payment <em>Trap</em></h1>
+      <p class="dek">Banks didn't design the minimum payment to help you. They designed it to be profitable. Drag the sliders below and watch the math work against you in real time.</p>
+    </header>
+  </div>
+
+  <div class="container">
+    <section class="scene reveal">
+      <span class="scene-label">The calculator</span>
+      <h2>Plug in your own numbers.</h2>
+      <p class="scene-intro">There's no "calculate" button — the graph and every number below update live as you move the controls.</p>
+
+      <div class="module">
+        <div class="control">
+          <div class="control-head">
+            <span class="control-label">Outstanding balance</span>
+            <span class="control-value" id="balanceOut">₹50,000</span>
+          </div>
+          <input type="range" id="balance" min="5000" max="500000" step="1000" value="50000" aria-label="Outstanding balance" />
+          <div class="control-range-labels"><span>₹5,000</span><span>₹5,00,000</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <span class="control-label">APR (annual interest rate)</span>
+            <span class="control-value" id="aprOut">36%</span>
+          </div>
+          <input type="range" id="apr" min="12" max="48" step="1" value="36" aria-label="Annual percentage rate" />
+          <div class="control-range-labels"><span>12% (rare)</span><span>48% (cash advance)</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <span class="control-label">How will you pay?</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Payment strategy">
+            <button type="button" data-mode="min" class="active">Minimum (5%)</button>
+            <button type="button" data-mode="fixed">Fixed amount</button>
+            <button type="button" data-mode="full">Pay in full</button>
+          </div>
+        </div>
+
+        <div class="control" id="fixedControl" style="display:none;">
+          <div class="control-head">
+            <span class="control-label">Fixed monthly payment</span>
+            <span class="control-value" id="fixedOut">₹5,000</span>
+          </div>
+          <input type="range" id="fixedAmount" min="500" max="100000" step="500" value="5000" aria-label="Fixed monthly payment" />
+        </div>
+
+        <hr class="divider" style="margin: var(--space-3) 0;" />
+
+        <p class="scene-label" style="color:var(--text-muted);">If you keep doing this</p>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-label">Time to pay off</div>
+            <div class="stat-value warn" data-widget="counter" id="statMonths">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total interest paid</div>
+            <div class="stat-value danger" data-widget="counter" id="statInterest">₹0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total paid back</div>
+            <div class="stat-value" data-widget="counter" id="statTotal">₹0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Cost above original</div>
+            <div class="stat-value warn" id="statPct">+0%</div>
+          </div>
+        </div>
+
+        <p class="scene-label" style="color:var(--text-muted); margin-top:var(--space-3);">Where your money goes</p>
+        <div class="stack-bar">
+          <div class="stack-bar__seg" id="segPrincipal" style="width:100%; background:var(--violet);"></div>
+          <div class="stack-bar__seg" id="segInterest" style="width:0%; background:var(--amber);"></div>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--violet);"></i>Principal <span id="legPrincipalPct">100%</span></span>
+          <span><i style="background:var(--amber);"></i>Interest you pay extra <span id="legInterestPct">0%</span></span>
+        </div>
+
+        <p id="trapSummary" style="margin-top: var(--space-3); font-size: var(--step--1); color: var(--text-secondary);"></p>
+      </div>
+    </section>
+
+    <section class="scene reveal">
+      <span class="scene-label">Two perspectives</span>
+      <h2>Why does the minimum payment exist?</h2>
+      <div class="chapter-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin-top: var(--space-3);">
+        <div class="card">
+          <span class="chip chip--amber">The bank's plan</span>
+          <h3 style="font-size:var(--step-1); margin-top:0.6em;">Keep you barely able to pay</h3>
+          <ul style="margin-top:0.8em; padding-left:1.1em; color:var(--text-secondary); display:grid; gap:0.5em;">
+            <li>Minimum is set at 2–5% of balance — just enough to stay "in good standing."</li>
+            <li>Most of your minimum payment goes to interest, not principal.</li>
+            <li>Interest income is the largest revenue stream for credit card divisions.</li>
+            <li>The longer you carry a balance, the more they earn — without doing anything.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="chip chip--green">Your move</span>
+          <h3 style="font-size:var(--step-1); margin-top:0.6em;">Pay it in full. Always.</h3>
+          <ul style="margin-top:0.8em; padding-left:1.1em; color:var(--text-secondary); display:grid; gap:0.5em;">
+            <li>Pay the full statement balance before the due date — zero interest, ever.</li>
+            <li>Set auto-pay for the full balance, not the minimum.</li>
+            <li>Treat your card as a 30-day float, not a loan source.</li>
+            <li>Can't pay in full? Pay as much as you can — every extra ₹100 saves real interest.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-close reveal">
+      <span class="mark">⚠</span>
+      <h3>You now know the most expensive lesson most people learn the hard way.</h3>
+      <p>Up next — every other fee a card can charge you, one animated scenario at a time.</p>
+    </div>
+  </div>
+
+  <div class="container chapter-footer-nav">
+    <a class="footer-nav-link" href="02-billing-cycle.html"><span class="dir">← Previous</span><span class="title">The Billing Cycle</span></a>
+    <a class="footer-nav-link next" href="04-credit-score.html"><span class="dir">Next chapter →</span><span class="title">Your Credit Score</span></a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">Built for the curious. No tracking, no ads, no card recommendations.</div>
+</footer>
+
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/chapter-03.js"></script>
+</body>
+</html>

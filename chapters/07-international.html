@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>07 · Going International — Decode Your Card</title>
+<meta name="description" content="Plan a real trip. See the true cost of the pay-in-rupees trap versus paying local." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%237c5cff%22/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/tokens.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="topnav">
+  <a href="../index.html" class="brand"><span class="dot"></span>Decode Your Card</a>
+  <nav class="nav-links"><a href="../index.html#chapters">All Chapters</a></nav>
+</header>
+<div class="progress-rail"><div class="progress-rail__fill"></div></div>
+
+<main id="main">
+  <div class="container">
+    <header class="chapter-header reveal is-visible">
+      <div class="chapter-eyebrow">
+        <span class="chip chip--violet">Chapter 07</span>
+        <span>7 of 8 · ~6 min</span>
+      </div>
+      <h1>Going <em>International</em></h1>
+      <p class="dek">Plan a real trip. Pick a destination, choose your card type and currency at checkout, and see the actual ₹ cost difference.</p>
+    </header>
+  </div>
+
+  <div class="container">
+    <section class="scene reveal">
+      <span class="scene-label">The trip simulator</span>
+      <h2>Plan your trip.</h2>
+
+      <div class="module">
+        <div class="control">
+          <div class="control-head"><span class="control-label">Destination</span></div>
+          <div class="pick-grid" id="destGrid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));"></div>
+        </div>
+
+        <div class="control">
+          <div class="control-head"><span class="control-label">Your card type</span></div>
+          <div class="segmented">
+            <button type="button" data-card="regular" class="active">Regular (3.5% forex)</button>
+            <button type="button" data-card="zeroforex">Zero-forex card</button>
+          </div>
+        </div>
+
+        <div class="control">
+          <div class="control-head"><span class="control-label">At the terminal</span></div>
+          <div class="segmented">
+            <button type="button" data-dcc="local" class="active">Pay in local currency</button>
+            <button type="button" data-dcc="inr">Pay in INR (DCC)</button>
+          </div>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <span class="control-label">Total trip spending (in destination currency)</span>
+            <span class="control-value" id="spendOut">2,000</span>
+          </div>
+          <input type="range" id="spend" min="200" max="10000" step="100" value="2000" aria-label="Trip spending" />
+        </div>
+
+        <hr class="divider" style="margin:var(--space-3) 0;" />
+
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-label">Your choice costs</div>
+            <div class="stat-value" id="yourCost">₹0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Worst-case (regular card + DCC)</div>
+            <div class="stat-value warn" id="worstCost">₹0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">You'd save vs. worst-case</div>
+            <div class="stat-value good" id="savedAmount">₹0</div>
+          </div>
+        </div>
+        <p id="tripNote" style="margin-top:var(--space-3);"></p>
+      </div>
+    </section>
+
+    <section class="scene reveal">
+      <span class="scene-label">Rule of thumb</span>
+      <h2>Always pay in the local currency.</h2>
+      <p class="scene-intro">Banks convert at near-market rates with a small markup. DCC ("pay in INR") locks a 5-7% worse rate right at the merchant terminal — that's their business model. The "rate locked, no surprises" framing exists precisely to make the bad choice look like the safe one.</p>
+    </section>
+
+    <div class="chapter-close reveal">
+      <span class="mark">✈️</span>
+      <h3>You'll save real money on every trip now.</h3>
+      <p>Up next — the final chapter. A five-step roadmap for getting your first card right.</p>
+    </div>
+  </div>
+
+  <div class="container chapter-footer-nav">
+    <a class="footer-nav-link" href="06-fraud.html"><span class="dir">← Previous</span><span class="title">Spot the Fraud</span></a>
+    <a class="footer-nav-link next" href="08-first-card.html"><span class="dir">Next chapter →</span><span class="title">Your First Card, Right</span></a>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container">Built for the curious. No tracking, no ads, no card recommendations.</div></footer>
+
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/chapter-07.js"></script>
+</body>
+</html>

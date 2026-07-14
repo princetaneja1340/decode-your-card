@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>06 · Spot the Fraud — Decode Your Card</title>
+<meta name="description" content="Real fraud scenarios — phishing, skimming, DCC. Train your eye to catch the trap before it catches you." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%237c5cff%22/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/tokens.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="topnav">
+  <a href="../index.html" class="brand"><span class="dot"></span>Decode Your Card</a>
+  <nav class="nav-links"><a href="../index.html#chapters">All Chapters</a></nav>
+</header>
+<div class="progress-rail"><div class="progress-rail__fill"></div></div>
+
+<main id="main">
+  <div class="container">
+    <header class="chapter-header reveal is-visible">
+      <div class="chapter-eyebrow">
+        <span class="chip chip--violet">Chapter 06</span>
+        <span>6 of 8 · ~7 min</span>
+      </div>
+      <h1>Spot the <em>Fraud</em></h1>
+      <p class="dek">Five scenarios. Each one looks normal at first. Some are. Some aren't. Pick what you'd actually do.</p>
+    </header>
+  </div>
+
+  <div class="container">
+    <section class="scene reveal">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1em;">
+        <div>
+          <span class="scene-label">Scenario <span id="qNum">1</span> of 5</span>
+          <h2 id="qTitle" style="margin-top:0.4em;">The bank SMS</h2>
+        </div>
+        <span class="chip chip--green">Score: <span id="scoreOut">0</span> / 5</span>
+      </div>
+
+      <div class="module">
+        <p id="qSetting" class="scene-intro" style="margin-top:0;"></p>
+        <div id="qMessage" class="card" style="margin-top:var(--space-2); background:var(--surface-2); font-family:var(--font-mono); font-size:var(--step--1); white-space:pre-wrap;"></div>
+        <p style="margin-top:var(--space-3); font-weight:600;">What do you do?</p>
+        <div class="option-list" id="qOptions"></div>
+        <div class="feedback-panel" id="qFeedback" style="display:none;"></div>
+        <div style="margin-top:var(--space-3); display:none;" id="qNextWrap">
+          <button class="btn btn-primary" id="qNext">Next scenario →</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-close reveal" id="doneClose" style="display:none;">
+      <span class="mark">🛡</span>
+      <h3 id="doneTitle">You finished the fraud drill.</h3>
+      <p id="doneBody"></p>
+    </div>
+  </div>
+
+  <div class="container chapter-footer-nav">
+    <a class="footer-nav-link" href="05-fees.html"><span class="dir">← Previous</span><span class="title">Every Fee, Explained</span></a>
+    <a class="footer-nav-link next" href="07-international.html"><span class="dir">Next chapter →</span><span class="title">Going International</span></a>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container">Built for the curious. No tracking, no ads, no card recommendations.</div></footer>
+
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/chapter-06.js"></script>
+</body>
+</html>

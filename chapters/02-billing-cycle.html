@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>02 · The Billing Cycle — Decode Your Card</title>
+<meta name="description" content="Click any day on the calendar to see when your statement closes, your due date lands, and interest starts." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%237c5cff%22/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/tokens.css" />
+<link rel="stylesheet" href="../assets/css/base.css" />
+<link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="topnav">
+  <a href="../index.html" class="brand"><span class="dot"></span>Decode Your Card</a>
+  <nav class="nav-links"><a href="../index.html#chapters">All Chapters</a></nav>
+</header>
+<div class="progress-rail"><div class="progress-rail__fill"></div></div>
+
+<main id="main">
+  <div class="container">
+    <header class="chapter-header reveal is-visible">
+      <div class="chapter-eyebrow">
+        <span class="chip chip--violet">Chapter 02</span>
+        <span>2 of 8 · ~6 min</span>
+      </div>
+      <h1>The Billing <em>Cycle</em></h1>
+      <p class="dek">Statement date. Due date. Grace period. Click any day on the calendar below to see what happens on it — the entire 30-day cycle, demystified.</p>
+    </header>
+  </div>
+
+  <div class="container">
+    <section class="scene reveal">
+      <span class="scene-label">Click any day</span>
+      <h2>A typical monthly cycle.</h2>
+      <p class="scene-intro">Statement closes on the 5th. Due date is the 25th. Tap a highlighted day to see what it means for your money.</p>
+
+      <div class="module">
+        <div class="calendar" id="calendar"></div>
+        <div class="legend">
+          <span><i style="background:var(--amber);"></i>Statement closes</span>
+          <span><i style="background:var(--green);"></i>Fresh cycle starts</span>
+          <span><i style="background:var(--violet);"></i>Reminder</span>
+          <span><i style="background:var(--red);"></i>Due date</span>
+        </div>
+        <div class="detail-panel" id="calPanel">
+          <h4>Tap a day above ↑</h4>
+          <p>Start with the 5th — that's statement close.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene reveal">
+      <span class="scene-label">The hidden gift</span>
+      <h2>Up to 52 days, interest-free.</h2>
+      <p class="scene-intro">If your statement closes on the 5th and your due date is the 25th, a purchase made on the <em>6th</em> gets the maximum runway: 30 days until the next statement, plus 22 more days until that statement's due date.</p>
+      <div class="module">
+        <div class="stat-row">
+          <div class="stat"><div class="stat-label">Buy right after close (6th)</div><div class="stat-value good">52 days free</div></div>
+          <div class="stat"><div class="stat-label">Buy right before close (4th)</div><div class="stat-value warn">~21 days free</div></div>
+        </div>
+        <p style="margin-top:var(--space-3);">Time big purchases for right after your statement closes — you get the longest possible interest-free runway before that spend is even due.</p>
+      </div>
+    </section>
+
+    <div class="chapter-close reveal">
+      <span class="mark">📅</span>
+      <h3>You now read your cycle like a pro.</h3>
+      <p>Up next — the most important chapter on this site. The minimum payment trap, with a live debt simulator.</p>
+    </div>
+  </div>
+
+  <div class="container chapter-footer-nav">
+    <a class="footer-nav-link" href="01-the-handshake.html"><span class="dir">← Previous</span><span class="title">The Handshake</span></a>
+    <a class="footer-nav-link next" href="03-minimum-payment-trap.html"><span class="dir">Next chapter →</span><span class="title">The Minimum Payment Trap</span></a>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container">Built for the curious. No tracking, no ads, no card recommendations.</div></footer>
+
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/chapter-02.js"></script>
+</body>
+</html>
